@@ -153,8 +153,8 @@ function estadoPadrao(){
  clientes:ex.clientes,coletas:ex.coletas,financeiro:ex.financeiro,estoqueMov:ex.estoqueMov};
 }
 let S;
-try{const bruto=localStorage.getItem(CHAVE);S=bruto?JSON.parse(bruto):estadoPadrao();if(!S.config)S=estadoPadrao()}catch(e){S=estadoPadrao()}
-function salvar(){try{localStorage.setItem(CHAVE,JSON.stringify(S))}catch(e){}}
+S=estadoPadrao(); /* AMOSTRA: sempre volta aos exemplos, nada fica salvo */
+function salvar(){/* AMOSTRA PARA APROVAÇÃO: dados não são salvos. Liberação completa após o fechamento. */}
 salvar();
 let tela="inicio",buscaCliente="",filtroStatus="todas",mesFin=hoje().slice(0,7),editandoColeta=null,editandoCliente=null,editandoFin=null;
 let deferredInstall=null;
@@ -267,7 +267,7 @@ function enviarColeta(){
   $("#f-dia").value?"Melhor dia: "+fmtData($("#f-dia").value)+($("#f-hora").value?" às "+$("#f-hora").value:""):"",
   $("#f-obs").value.trim()?"Observações: "+$("#f-obs").value.trim():"",
   localTexto?"Localização: "+localTexto:""].filter(Boolean);
- window.open(whatsLink(WHATS_DONO,linhas.join("\n")),"_blank");
+ alert("AMOSTRA — é assim que o pedido chegaria no WhatsApp da ECO ÓLEO:\n\n"+linhas.join("\n")+"\n\nNa versão liberada, esse botão abre o WhatsApp com o pedido prontinho.");
 }
 
 function pillStatus(st){
@@ -601,7 +601,7 @@ function importarBackup(input){
 function render(){
  renderTabs();
  const telas={inicio:telaInicio,coleta:telaColeta,gestao:telaGestao,clientes:telaClientes,financeiro:telaFinanceiro,ajustes:telaAjustes};
- try{$("#app").innerHTML=(telas[tela]||telaInicio)()}
+ try{$("#app").innerHTML='<div class="aviso" style="margin-bottom:12px">'+ico("escudo")+' <b>Amostra para aprovação:</b> pode mexer em tudo e testar. Nesta amostra os dados não ficam salvos e o pedido de coleta é só demonstração. A liberação completa é feita após o fechamento com o Claudio.</div>'+(telas[tela]||telaInicio)()}
  catch(e){$("#app").innerHTML='<section class="card"><h2>Algo deu errado</h2><p class="sub">Toque para tentar de novo.</p><button class="btn bloco" onclick="render()">Tentar de novo</button></section>'}
 }
 render();

@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ECO ÓLEO — Coleta de Óleo Usado em Avaré</title>
+<meta name="description" content="ECO ÓLEO Avaré: compra e coleta de óleo vegetal usado na sua casa ou comércio, com troca na hora por detergente ou sabão. Área de gestão completa.">
+<meta name="theme-color" content="#031a10">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<style>
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#f2fff6;min-height:100vh;background:radial-gradient(900px 520px at 85% -10%,rgba(57,255,140,.20),transparent 60%),radial-gradient(720px 460px at -10% 22%,rgba(255,180,0,.14),transparent 60%),linear-gradient(180deg,#031a10,#062417 55%,#031a10)}
+a{color:#7dffb0}
+header{padding:16px;display:flex;gap:14px;align-items:center;max-width:980px;margin:0 auto}
+header img{width:70px;height:70px;border-radius:18px;border:1px solid rgba(57,255,140,.7);box-shadow:0 0 24px rgba(57,255,140,.45)}
+header h1{margin:0;font-size:30px;letter-spacing:.4px;background:linear-gradient(90deg,#fff,#c9ffd9 45%,#39ff8c 75%,#ffbe28);-webkit-background-clip:text;background-clip:text;color:transparent}
+header .sub{margin:2px 0 0;color:#b9f2cd;font-size:15px}
+.badge{display:inline-block;margin-top:6px;padding:3px 10px;border:1px solid rgba(255,190,40,.8);border-radius:999px;color:#ffd97a;font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(4,26,16,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid rgba(57,255,140,.35);padding-bottom:env(safe-area-inset-bottom)}
+nav .tabs{display:flex;gap:2px;overflow-x:auto;padding:7px 8px 5px;max-width:980px;margin:0 auto;scrollbar-width:none}
+nav .tabs::-webkit-scrollbar{display:none}
+.tab{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:60px;padding:5px 4px;border-radius:12px;border:0;background:transparent;color:#9fd8b4;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit}
+.tab svg{width:25px;height:25px;stroke:#9fd8b4;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tab.ativa{color:#39ff8c}.tab.ativa svg{stroke:#39ff8c}
+main{max-width:980px;margin:0 auto;padding:8px 14px 140px}
+.card{background:rgba(7,38,24,.78);border:1px solid rgba(57,255,140,.28);border-radius:20px;padding:16px;margin:0 0 14px;box-shadow:0 0 18px rgba(0,160,80,.16);position:relative}
+.card:before,.card:after{content:"";position:absolute;width:18px;height:18px;border-color:#39ff8c;border-style:solid;opacity:.8}
+.card:before{top:-1px;left:-1px;border-width:2px 0 0 2px;border-top-left-radius:18px}
+.card:after{bottom:-1px;right:-1px;border-width:0 2px 2px 0;border-bottom-right-radius:18px}
+.card.ouro{border-color:rgba(255,190,40,.55)}
+h2{margin:0 0 8px;font-size:21px;display:flex;align-items:center;gap:9px}
+h3{margin:16px 0 8px;font-size:17px;display:flex;align-items:center;gap:8px}
+h2 svg,h3 svg{width:25px;height:25px;stroke:#39ff8c;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+p.sub{color:#c2f0d2;margin:4px 0 12px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.stat{background:rgba(0,90,45,.35);border:1px solid rgba(57,255,140,.4);border-radius:14px;padding:13px}
+.stat b{display:block;font-size:24px;color:#7dffb0}.stat.ouro b{color:#ffd97a}
+.stat span{color:#d8ffe4;font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:13px;padding:13px 16px;font-size:16px;font-weight:800;cursor:pointer;background:linear-gradient(135deg,#00a651,#39ff8c);color:#03240f;box-shadow:0 0 16px rgba(57,255,140,.45);text-decoration:none;min-height:50px;font-family:inherit}
+.btn svg{width:21px;height:21px;stroke:#03240f;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.btn.ouro{background:linear-gradient(135deg,#ffb400,#ffd97a);color:#3a2600;box-shadow:0 0 16px rgba(255,190,40,.45)}
+.btn.ouro svg{stroke:#3a2600}
+.btn.bloco{display:flex;width:100%}
+.btn.sec{background:rgba(5,42,26,.95);border:1px solid rgba(57,255,140,.55);box-shadow:none;color:#dfffe9}
+.btn.sec svg{stroke:#39ff8c}
+.btn.perigo{background:linear-gradient(135deg,#8f1d2c,#d63a4a);color:#fff;box-shadow:none}
+.btn.perigo svg{stroke:#fff}
+.btn.mini{padding:9px 12px;font-size:14px;min-height:42px;border-radius:11px}
+.btn.mini svg{width:17px;height:17px}
+.acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+label{display:block;font-size:14px;font-weight:700;color:#d8ffe4;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:13px;border-radius:12px;border:1px solid rgba(57,255,140,.45);background:rgba(2,20,12,.92);color:#fff;font-size:16px;font-family:inherit}
+textarea{min-height:70px;resize:vertical}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.duas{grid-template-columns:1fr}header h1{font-size:25px}}
+.item{border:1px solid rgba(57,255,140,.3);background:rgba(3,28,17,.8);border-radius:14px;padding:13px;margin:10px 0}
+.item .topo{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.item b.titulo{font-size:17px}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;background:rgba(0,166,81,.25);border:1px solid rgba(57,255,140,.65);color:#c9ffd9;white-space:nowrap}
+.pill.ok{background:rgba(0,180,120,.25);border-color:#2ee6a8;color:#a7ffd9}
+.pill.alerta{background:rgba(255,180,0,.18);border-color:#ffb400;color:#ffe1a1}
+.pill.ruim{background:rgba(214,58,74,.2);border-color:#ff6b7a;color:#ffc2c9}
+.pill.ex{background:rgba(255,190,40,.15);border-color:#ffbe28;color:#ffd97a}
+.meta{color:#b9f2cd;font-size:14px;line-height:1.55;margin-top:5px;white-space:pre-wrap;word-break:break-word}
+.valor{color:#ffd97a;font-weight:800}
+.passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.passo{background:rgba(0,90,45,.3);border:1px solid rgba(57,255,140,.35);border-radius:14px;padding:13px}
+.passo .num{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#ffb400,#ffd97a);color:#3a2600;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:17px;margin-bottom:8px}
+.passo b{display:block;margin-bottom:4px}.passo span{color:#c2f0d2;font-size:14px;line-height:1.45}
+.aviso{border:1px solid rgba(255,190,40,.7);background:rgba(255,180,0,.10);border-radius:14px;padding:13px;color:#ffe9b8;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.chip{border:1px solid rgba(57,255,140,.55);background:rgba(5,42,26,.9);color:#dfffe9;border-radius:999px;padding:8px 13px;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit}
+.vazio{color:#9fd8b4;text-align:center;padding:18px 8px;line-height:1.5}
+.barra{height:12px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;margin:8px 0}
+.barra i{display:block;height:100%;background:linear-gradient(90deg,#00a651,#39ff8c,#ffbe28)}
+.oculto{display:none!important}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:#052e1b;border:1px solid #39ff8c;color:#dfffe9;padding:12px 18px;border-radius:14px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center}
+#toast.mostra{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<header>
+<img src="assets/icon-192.png" alt="ECO ÓLEO">
+<div>
+<h1>ECO ÓLEO</h1>
+<p class="sub">Compra e coleta de óleo vegetal usado · Avaré/SP</p>
+<span class="badge">Amostra do aplicativo</span>
+</div>
+</header>
+<main id="app"><div class="card"><p class="sub">Carregando o aplicativo ECO ÓLEO…</p></div></main>
+<nav><div class="tabs" id="tabs"></div></nav>
+<div id="toast"></div>
+<script>
+"use strict";
+const WHATS_DONO="5514988134764";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const hoje=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const fmtData=d=>{if(!d)return"";const p=d.split("-");return p.length===3?p[2]+"/"+p[1]+"/"+p[0]:d};
+const brl=v=>"R$ "+Number(v||0).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
+const num=v=>{const n=parseFloat(String(v??"").replace(",","."));return isNaN(n)?0:n};
+const soDigitos=s=>String(s||"").replace(/\D/g,"");
+function whatsLink(numero,texto){let n=soDigitos(numero);if(n.length<=11)n="55"+n;return "https://wa.me/"+n+"?text="+encodeURIComponent(texto)}
+const I={
+gota:'<path d="M12 3c3.5 4.2 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 2.5-6.8 6-11z"/><path d="M9.5 14.5a2.6 2.6 0 0 0 2 3"/>',
+folha:'<path d="M5 19C5 10 11 4 20 4c0 9-6 15-15 15z"/><path d="M5 19c3-6 7-10 12-12"/>',
+caminhao:'<path d="M2 7h12v10H2z"/><path d="M14 10h4l3 3v4h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',
+barril:'<ellipse cx="12" cy="5" rx="7" ry="2.5"/><path d="M5 5v14c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V5"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/>',
+cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+grafico:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
+carteira:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/>',
+pessoas:'<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 5.5a3.5 3.5 0 0 1 0 6M18.5 14.7c1.7.8 2.5 2.5 2.5 5.3"/>',
+casa:'<path d="M3 11l9-8 9 8"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>',
+gestao:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h4M8 17h7"/>',
+whats:'<path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M8.8 8.6c.3-.7 1.3-.7 1.6 0l.5 1.2c.1.3 0 .7-.3 1l-.5.5a7.5 7.5 0 0 0 3.1 3.1l.5-.5c.3-.3.7-.4 1-.3l1.2.5c.7.3.7 1.3 0 1.6-2.9 1.4-8.6-4.2-7.1-7.1z"/>',
+baixar:'<path d="M12 3v12M6.5 10.5L12 16l5.5-5.5"/><path d="M4 20h16"/>',
+pin:'<path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/>',
+relogio:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+troca:'<path d="M4 8h13M13.5 4L17 8l-3.5 4"/><path d="M20 16H7M10.5 12L7 16l3.5 4"/>',
+escudo:'<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>',
+mais:'<path d="M12 5v14M5 12h14"/>',
+check:'<path d="M4 12.5l5 5L20 6.5"/>',
+lixo:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>',
+ajustes:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/>',
+rota:'<circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M6 16.5V12a3 3 0 0 1 3-3h6a3 3 0 0 0 3-3"/>',
+relatorio:'<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 13h6M9 17h6"/>'
+};
+const ico=(n)=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+(I[n]||I.gota)+'</svg>';
+const CHAVE="eco-oleo-v1";
+function exemplos(){
+ const h=hoje();const d=new Date();const iso=x=>x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
+ const ontem=iso(new Date(d-864e5)),amanha=iso(new Date(d.getTime()+864e5));
+ return {
+  clientes:[
+   {id:"ex-c1",nome:"Padaria Exemplo",whats:"",endereco:"Rua Exemplo, 100",bairro:"Jardim Paraíso",tipo:"Comercial",obs:"Cliente de exemplo — apague em Ajustes.",exemplo:true},
+   {id:"ex-c2",nome:"Maria Exemplo",whats:"",endereco:"Rua Exemplo, 200",bairro:"Jardim Tropical",tipo:"Residencial",obs:"Cliente de exemplo — apague em Ajustes.",exemplo:true}],
+  coletas:[
+   {id:"ex-k1",clienteId:"ex-c1",nome:"Padaria Exemplo",whats:"",endereco:"Rua Exemplo, 100",bairro:"Jardim Paraíso",tipo:"Comercial",litros:40,valor:0,troca:"Detergente",status:"coletada",data:ontem,hora:"09:00",obs:"Coleta de exemplo.",exemplo:true,estoqueLancado:true},
+   {id:"ex-k2",clienteId:"ex-c2",nome:"Maria Exemplo",whats:"",endereco:"Rua Exemplo, 200",bairro:"Jardim Tropical",tipo:"Residencial",litros:6,valor:0,troca:"Sabão",status:"agendada",data:amanha,hora:"10:00",obs:"Coleta de exemplo.",exemplo:true,estoqueLancado:false}],
+  financeiro:[
+   {id:"ex-f1",tipo:"saida",categoria:"Combustível",desc:"Combustível (exemplo)",valor:80,data:h,exemplo:true}],
+  estoqueMov:[
+   {id:"ex-e1",tipo:"entrada",litros:40,motivo:"Coleta Padaria Exemplo (exemplo)",data:ontem,coletaId:"ex-k1",exemplo:true}]
+ };
+}
+function estadoPadrao(){
+ const ex=exemplos();
+ return {config:{nome:"ECO ÓLEO",responsavel:"Luiz Fernando",whats:"(14) 98813-4764",endereco:"Rua Antônio Gomes Teixeira, 330",bairro:"Jardim Paraíso",cidade:"Avaré/SP",cep:"18702-598",horario:"Segunda a sábado, das 07:00 às 17:00 · Domingo fechado",precoLitro:"",pix:"",estoqueMin:50},
+ clientes:ex.clientes,coletas:ex.coletas,financeiro:ex.financeiro,estoqueMov:ex.estoqueMov};
+}
+let S;
+try{const bruto=localStorage.getItem(CHAVE);S=bruto?JSON.parse(bruto):estadoPadrao();if(!S.config)S=estadoPadrao()}catch(e){S=estadoPadrao()}
+function salvar(){try{localStorage.setItem(CHAVE,JSON.stringify(S))}catch(e){}}
+salvar();
+let tela="inicio",buscaCliente="",filtroStatus="todas",mesFin=hoje().slice(0,7),editandoColeta=null,editandoCliente=null,editandoFin=null;
+let deferredInstall=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;render()});
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("mostra");setTimeout(()=>t.classList.remove("mostra"),2600)}
+const TABS=[["inicio","Início","casa"],["coleta","Coleta","caminhao"],["gestao","Gestão","gestao"],["clientes","Clientes","pessoas"],["financeiro","Financeiro","carteira"],["ajustes","Ajustes","ajustes"]];
+function renderTabs(){$("#tabs").innerHTML=TABS.map(t=>'<button class="tab'+(tela===t[0]?" ativa":"")+'" onclick="ir(\''+t[0]+'\')">'+ico(t[2])+"<span>"+t[1]+"</span></button>").join("")}
+function ir(t){tela=t;render();window.scrollTo(0,0)}
+function estoqueAtual(){return S.estoqueMov.reduce((a,m)=>a+(m.tipo==="entrada"?num(m.litros):-num(m.litros)),0)}
+function coletadas(){return S.coletas.filter(c=>c.status==="coletada")}
+function litrosPeriodo(inicio){return coletadas().filter(c=>c.data>=inicio).reduce((a,c)=>a+num(c.litros),0)}
+function inicioSemana(){const d=new Date();const dia=(d.getDay()+6)%7;d.setDate(d.getDate()-dia);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function saldoMes(mes){return S.financeiro.filter(f=>f.data&&f.data.slice(0,7)===mes).reduce((a,f)=>a+(f.tipo==="entrada"?num(f.valor):-num(f.valor)),0)}
+function btnInstalar(){
+ if(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)return '<p class="sub">'+ico("check")+' Aplicativo já instalado neste celular.</p>';
+ return '<button class="btn ouro bloco" onclick="instalar()">'+ico("baixar")+' Instalar aplicativo</button><p class="sub" style="margin-top:8px">É só apertar e baixar, sem Play Store. Depois ele abre direto da tela do celular, mesmo sem internet.</p>';
+}
+async function instalar(){
+ if(deferredInstall){deferredInstall.prompt();const r=await deferredInstall.userChoice;if(r.outcome==="accepted")toast("Aplicativo instalado!");deferredInstall=null;render();return}
+ toast("Toque nos três pontinhos do navegador e escolha “Instalar aplicativo” ou “Adicionar à tela inicial”.");
+}
+function telaInicio(){
+ const c=S.config;
+ return `
+ <section class="card ouro">
+  <h2>${ico("gota")} Seu óleo usado vale troca na hora</h2>
+  <p class="sub">A <b>ECO ÓLEO</b> compra e coleta óleo vegetal usado na sua casa ou no seu comércio, aqui em Avaré. O <b>Luiz Fernando</b> vai pessoalmente até você, coleta o óleo e <b>deixa detergente ou sabão na hora</b>, na troca.</p>
+  <div class="acoes">
+   <button class="btn" onclick="ir('coleta')">${ico("caminhao")} Chamar coleta</button>
+   <a class="btn sec" href="${whatsLink(WHATS_DONO,"Olá, ECO ÓLEO! Quero agendar uma coleta de óleo usado.")}" target="_blank" rel="noopener">${ico("whats")} WhatsApp ${esc(c.whats)}</a>
+  </div>
+  <div style="margin-top:14px">${btnInstalar()}</div>
+ </section>
+ <section class="card">
+  <h2>${ico("troca")} Como funciona</h2>
+  <div class="passos">
+   <div class="passo"><div class="num">1</div><b>Chame a coleta</b><span>Preencha nome, endereço e quantidade de óleo aqui no app ou pelo WhatsApp.</span></div>
+   <div class="passo"><div class="num">2</div><b>Coleta no local</b><span>O Luiz Fernando vai pessoalmente até sua casa ou comércio, no dia e horário combinados.</span></div>
+   <div class="passo"><div class="num">3</div><b>Troca na hora</b><span>Ele deixa detergente ou sabão imediatamente na coleta. Descarte correto, sem sujar o meio ambiente.</span></div>
+  </div>
+ </section>
+ <section class="card">
+  <h2>${ico("folha")} Por que chamar a ECO ÓLEO</h2>
+  <div class="grid">
+   <div class="stat"><b>Na hora</b><span>Detergente ou sabão deixado na coleta</span></div>
+   <div class="stat"><b>No local</b><span>Coleta na sua casa ou comércio</span></div>
+   <div class="stat ouro"><b>Correto</b><span>Óleo fora da pia, do ralo e do meio ambiente</span></div>
+  </div>
+  <div class="aviso" style="margin-top:12px">${ico("escudo")} <b>Atenção:</b> a coleta é feita <b>pessoalmente pelo Luiz Fernando</b>, dono da ECO ÓLEO. Já usaram o nome da empresa sem autorização — se outra pessoa aparecer dizendo ser da ECO ÓLEO, confirme antes pelo WhatsApp oficial ${esc(c.whats)}.</div>
+ </section>
+ <section class="card">
+  <h2>${ico("pin")} Onde estamos</h2>
+  <p class="sub">${esc(c.endereco)} — ${esc(c.bairro)}, ${esc(c.cidade)} · CEP ${esc(c.cep)}</p>
+  <p class="sub">${ico("relogio")} ${esc(c.horario)}</p>
+  <p class="sub">Responsável: ${esc(c.responsavel)} · WhatsApp: <a href="${whatsLink(WHATS_DONO,"Olá, ECO ÓLEO!")}" target="_blank" rel="noopener">${esc(c.whats)}</a></p>
+ </section>
+ <section class="card">
+  <h2>${ico("gestao")} Área de gestão do dono</h2>
+  <p class="sub">Este aplicativo também é completo pro negócio: coletas, clientes, agenda e rotas, estoque de óleo, financeiro e relatórios — tudo na aba <b>Gestão</b>.</p>
+  <button class="btn sec bloco" onclick="ir('gestao')">${ico("gestao")} Abrir a gestão</button>
+ </section>`;
+}
+function telaColeta(){
+ return `
+ <section class="card ouro">
+  <h2>${ico("caminhao")} Chamar coleta de óleo usado</h2>
+  <p class="sub">Preencha e aperte o botão: o pedido abre prontinho no WhatsApp da ECO ÓLEO. A coleta é feita pessoalmente pelo Luiz Fernando, com troca por detergente ou sabão na hora.</p>
+  <label>Seu nome *</label><input id="f-nome" autocomplete="name" placeholder="Nome ou nome do comércio">
+  <div class="duas">
+   <div><label>Seu WhatsApp</label><input id="f-whats" inputmode="tel" autocomplete="tel" placeholder="(14) 9...."></div>
+   <div><label>Tipo</label><select id="f-tipo"><option>Residencial</option><option>Comercial</option></select></div>
+  </div>
+  <label>Endereço da coleta *</label><input id="f-endereco" placeholder="Rua, número">
+  <div class="duas">
+   <div><label>Bairro</label><input id="f-bairro" placeholder="Ex.: Jardim Paraíso"></div>
+   <div><label>Quantidade de óleo</label><input id="f-qtd" placeholder="Ex.: 10 litros / 5 garrafas"></div>
+  </div>
+  <div class="duas">
+   <div><label>Melhor dia</label><input id="f-dia" type="date"></div>
+   <div><label>Melhor horário</label><input id="f-hora" type="time"></div>
+  </div>
+  <label>Observações</label><textarea id="f-obs" placeholder="Ponto de referência, troca por detergente ou sabão, etc."></textarea>
+  <div class="acoes">
+   <button class="btn sec" onclick="pegarLocal()">${ico("pin")} Usar minha localização</button>
+  </div>
+  <p class="sub" id="f-local"></p>
+  <button class="btn bloco" onclick="enviarColeta()">${ico("whats")} Enviar pedido no WhatsApp</button>
+  <p class="sub" style="margin-top:10px">Horário de atendimento: segunda a sábado, das 07:00 às 17:00. Domingo fechado.</p>
+ </section>`;
+}
+let localTexto="";
+function pegarLocal(){
+ if(!navigator.geolocation){toast("Este celular não liberou localização. Sem problema: escreva o endereço.");return}
+ toast("Buscando sua localização…");
+ navigator.geolocation.getCurrentPosition(p=>{
+  localTexto="https://maps.google.com/?q="+p.coords.latitude+","+p.coords.longitude;
+  $("#f-local").textContent="Localização anexada ao pedido ✓";
+  toast("Localização anexada!");
+ },()=>toast("Localização não liberada. Sem problema: escreva o endereço."),{timeout:10000});
+}
+function enviarColeta(){
+ const nome=$("#f-nome").value.trim(),endereco=$("#f-endereco").value.trim();
+ if(!nome||!endereco){toast("Preencha pelo menos nome e endereço.");return}
+ const linhas=["Olá, ECO ÓLEO! Quero agendar uma coleta de óleo usado.","",
+  "Nome: "+nome,
+  $("#f-whats").value.trim()?"Meu WhatsApp: "+$("#f-whats").value.trim():"",
+  "Tipo: "+$("#f-tipo").value,
+  "Endereço: "+endereco+($("#f-bairro").value.trim()?" — "+$("#f-bairro").value.trim():""),
+  $("#f-qtd").value.trim()?"Quantidade: "+$("#f-qtd").value.trim():"",
+  $("#f-dia").value?"Melhor dia: "+fmtData($("#f-dia").value)+($("#f-hora").value?" às "+$("#f-hora").value:""):"",
+  $("#f-obs").value.trim()?"Observações: "+$("#f-obs").value.trim():"",
+  localTexto?"Localização: "+localTexto:""].filter(Boolean);
+ window.open(whatsLink(WHATS_DONO,linhas.join("\n")),"_blank");
+}
+
+function pillStatus(st){
+ if(st==="coletada")return '<span class="pill ok">Coletada</span>';
+ if(st==="cancelada")return '<span class="pill ruim">Cancelada</span>';
+ return '<span class="pill alerta">Agendada</span>';
+}
+function itemColeta(c,comAcoes){
+ const cli=S.clientes.find(x=>x.id===c.clienteId);
+ const whats=c.whats||(cli?cli.whats:"");
+ return `<div class="item"><div class="topo"><b class="titulo">${esc(c.nome)}</b><span>${pillStatus(c.status)}${c.exemplo?' <span class="pill ex">exemplo</span>':""}</span></div>
+ <div class="meta">${fmtData(c.data)}${c.hora?" às "+esc(c.hora):""} · ${esc(c.tipo||"")} · <span class="valor">${num(c.litros).toLocaleString("pt-BR")} litros</span>${c.troca?" · Troca: "+esc(c.troca):""}${num(c.valor)>0?" · Pago: "+brl(c.valor):""}
+ ${esc(c.endereco||"")}${c.bairro?" — "+esc(c.bairro):""}${c.obs?"\n"+esc(c.obs):""}</div>
+ ${comAcoes?`<div class="acoes">
+  ${c.status==="agendada"?`<button class="btn mini" onclick="mudarStatus('${c.id}','coletada')">${ico("check")} Marcar coletada</button>`:""}
+  ${c.status!=="agendada"?`<button class="btn sec mini" onclick="mudarStatus('${c.id}','agendada')">${ico("cal")} Reagendar</button>`:""}
+  ${c.status!=="cancelada"?`<button class="btn sec mini" onclick="mudarStatus('${c.id}','cancelada')">Cancelar</button>`:""}
+  ${whats?`<a class="btn sec mini" target="_blank" rel="noopener" href="${whatsLink(whats,"Olá, "+c.nome+"! Aqui é o Luiz Fernando, da ECO ÓLEO. Sobre sua coleta de óleo usado"+(c.data?" do dia "+fmtData(c.data):"")+": ")}">${ico("whats")} Avisar no WhatsApp</a>`:""}
+  <button class="btn sec mini" onclick="editarColeta('${c.id}')">Editar</button>
+  <button class="btn perigo mini" onclick="excluirColeta('${c.id}')">${ico("lixo")} Excluir</button>
+ </div>`:""}</div>`;
+}
+function mudarStatus(id,novo){
+ const c=S.coletas.find(x=>x.id===id);if(!c)return;
+ const antes=c.status;c.status=novo;
+ if(novo==="coletada"&&!c.estoqueLancado){
+  S.estoqueMov.push({id:uid(),tipo:"entrada",litros:num(c.litros),motivo:"Coleta "+c.nome,data:c.data||hoje(),coletaId:c.id});
+  if(num(c.valor)>0)S.financeiro.push({id:uid(),tipo:"saida",categoria:"Compra de óleo",desc:"Coleta "+c.nome+" ("+num(c.litros)+" L)",valor:num(c.valor),data:c.data||hoje(),coletaId:c.id});
+  c.estoqueLancado=true;toast("Coleta registrada: "+num(c.litros)+" L entraram no estoque.");
+ }else if(antes==="coletada"&&novo!=="coletada"&&c.estoqueLancado){
+  S.estoqueMov=S.estoqueMov.filter(m=>m.coletaId!==c.id);
+  S.financeiro=S.financeiro.filter(f=>f.coletaId!==c.id);
+  c.estoqueLancado=false;toast("Coleta desfeita: estoque e financeiro ajustados.");
+ }else toast("Coleta atualizada.");
+ salvar();render();
+}
+function excluirColeta(id){
+ const c=S.coletas.find(x=>x.id===id);if(!c)return;
+ if(!confirm("Excluir a coleta de "+c.nome+"?"))return;
+ S.estoqueMov=S.estoqueMov.filter(m=>m.coletaId!==id);
+ S.financeiro=S.financeiro.filter(f=>f.coletaId!==id);
+ S.coletas=S.coletas.filter(x=>x.id!==id);salvar();render();toast("Coleta excluída.");
+}
+function editarColeta(id){editandoColeta=id;render();const el=$("#form-coleta");if(el)el.scrollIntoView({behavior:"smooth"})}
+function formColeta(){
+ const c=editandoColeta?S.coletas.find(x=>x.id===editandoColeta):null;
+ const opcoes=S.clientes.map(cl=>'<option value="'+cl.id+'"'+(c&&c.clienteId===cl.id?" selected":"")+'>'+esc(cl.nome)+"</option>").join("");
+ return `<div class="card" id="form-coleta"><h3>${ico("mais")} ${c?"Editar coleta":"Registrar coleta"}</h3>
+ <label>Cliente cadastrado (opcional)</label><select id="k-cliente" onchange="preencherCliente()"><option value="">— digitar abaixo —</option>${opcoes}</select>
+ <label>Nome do cliente *</label><input id="k-nome" value="${esc(c?c.nome:"")}" placeholder="Nome ou comércio">
+ <div class="duas"><div><label>WhatsApp do cliente</label><input id="k-whats" inputmode="tel" value="${esc(c?c.whats:"")}" placeholder="(14) 9...."></div>
+ <div><label>Tipo</label><select id="k-tipo"><option${c&&c.tipo==="Residencial"?" selected":""}>Residencial</option><option${c&&c.tipo==="Comercial"?" selected":""}>Comercial</option></select></div></div>
+ <label>Endereço</label><input id="k-endereco" value="${esc(c?c.endereco:"")}" placeholder="Rua, número">
+ <div class="duas"><div><label>Bairro</label><input id="k-bairro" value="${esc(c?c.bairro:"")}"></div>
+ <div><label>Litros de óleo</label><input id="k-litros" inputmode="decimal" value="${c?c.litros:""}" placeholder="Ex.: 20"></div></div>
+ <div class="duas"><div><label>Valor pago ao cliente (R$)</label><input id="k-valor" inputmode="decimal" value="${c&&num(c.valor)>0?c.valor:""}" placeholder="0,00 se for só troca"></div>
+ <div><label>Troca deixada</label><select id="k-troca"><option value="">Nenhuma</option><option${c&&c.troca==="Detergente"?" selected":""}>Detergente</option><option${c&&c.troca==="Sabão"?" selected":""}>Sabão</option><option${c&&c.troca==="Detergente e sabão"?" selected":""}>Detergente e sabão</option></select></div></div>
+ <div class="duas"><div><label>Data</label><input id="k-data" type="date" value="${c?c.data:hoje()}"></div>
+ <div><label>Hora</label><input id="k-hora" type="time" value="${c?c.hora||"":""}"></div></div>
+ <label>Status</label><select id="k-status"><option value="agendada"${c&&c.status==="agendada"?" selected":""}>Agendada</option><option value="coletada"${c&&c.status==="coletada"?" selected":""}>Coletada</option><option value="cancelada"${c&&c.status==="cancelada"?" selected":""}>Cancelada</option></select>
+ <label>Observações</label><textarea id="k-obs">${esc(c?c.obs:"")}</textarea>
+ <div class="acoes"><button class="btn" onclick="salvarColeta()">${ico("check")} ${c?"Salvar coleta":"Registrar coleta"}</button>
+ ${c?'<button class="btn sec" onclick="editandoColeta=null;render()">Cancelar edição</button>':""}</div></div>`;
+}
+function preencherCliente(){
+ const cl=S.clientes.find(x=>x.id===$("#k-cliente").value);if(!cl)return;
+ $("#k-nome").value=cl.nome;$("#k-whats").value=cl.whats||"";$("#k-endereco").value=cl.endereco||"";$("#k-bairro").value=cl.bairro||"";$("#k-tipo").value=cl.tipo||"Residencial";
+}
+function salvarColeta(){
+ const nome=$("#k-nome").value.trim();if(!nome){toast("Informe o nome do cliente.");return}
+ const dados={clienteId:$("#k-cliente").value||null,nome,whats:$("#k-whats").value.trim(),tipo:$("#k-tipo").value,endereco:$("#k-endereco").value.trim(),bairro:$("#k-bairro").value.trim(),litros:num($("#k-litros").value),valor:num($("#k-valor").value),troca:$("#k-troca").value,data:$("#k-data").value||hoje(),hora:$("#k-hora").value,status:$("#k-status").value,obs:$("#k-obs").value.trim()};
+ // cadastra/atualiza cliente automaticamente
+ let cli=dados.clienteId?S.clientes.find(x=>x.id===dados.clienteId):S.clientes.find(x=>x.nome.toLowerCase()===nome.toLowerCase());
+ if(!cli){cli={id:uid(),nome,whats:dados.whats,endereco:dados.endereco,bairro:dados.bairro,tipo:dados.tipo,obs:""};S.clientes.push(cli)}
+ dados.clienteId=cli.id;
+ if(editandoColeta){
+  const c=S.coletas.find(x=>x.id===editandoColeta);
+  const eraColetada=c.status==="coletada"&&c.estoqueLancado;
+  Object.assign(c,dados);
+  if(eraColetada&&c.status!=="coletada"){S.estoqueMov=S.estoqueMov.filter(m=>m.coletaId!==c.id);S.financeiro=S.financeiro.filter(f=>f.coletaId!==c.id);c.estoqueLancado=false}
+  if(c.status==="coletada"&&!c.estoqueLancado){c.status="agendada";salvar();mudarStatus(c.id,"coletada")}
+  editandoColeta=null;toast("Coleta salva.");
+ }else{
+  const c=Object.assign({id:uid(),estoqueLancado:false},dados);S.coletas.push(c);
+  if(c.status==="coletada"){c.status="agendada";salvar();mudarStatus(c.id,"coletada")}
+  toast("Coleta registrada.");
+ }
+ salvar();render();
+}
+function telaGestao(){
+ const h=hoje(),sem=inicioSemana(),mes=h.slice(0,7);
+ const agendadas=S.coletas.filter(c=>c.status==="agendada").sort((a,b)=>(a.data+a.hora).localeCompare(b.data+b.hora));
+ const lista=S.coletas.filter(c=>filtroStatus==="todas"||c.status===filtroStatus).sort((a,b)=>(b.data+b.hora).localeCompare(a.data+a.hora));
+ const est=estoqueAtual(),min=num(S.config.estoqueMin);
+ const pct=min>0?Math.min(100,Math.max(0,est/(min*2)*100)):50;
+ const aPagar=S.financeiro.filter(f=>f.tipo==="saida"&&f.data&&f.data.slice(0,7)===mes).reduce((a,f)=>a+num(f.valor),0);
+ const aReceber=S.financeiro.filter(f=>f.tipo==="entrada"&&f.data&&f.data.slice(0,7)===mes).reduce((a,f)=>a+num(f.valor),0);
+ return `
+ <section class="card">
+  <h2>${ico("gestao")} Gestão ECO ÓLEO</h2>
+  <p class="sub">Painel do Luiz Fernando: coletas, clientes, agenda e rotas, estoque, financeiro e relatórios. Os dados ficam salvos neste celular.</p>
+  <div class="grid">
+   <div class="stat"><b>${coletadas().filter(c=>c.data===h).length}</b><span>Coletas hoje</span></div>
+   <div class="stat"><b>${litrosPeriodo(sem).toLocaleString("pt-BR")} L</b><span>Litros na semana</span></div>
+   <div class="stat ouro"><b>${litrosPeriodo(mes+"-01").toLocaleString("pt-BR")} L</b><span>Litros no mês</span></div>
+   <div class="stat"><b>${S.clientes.length}</b><span>Clientes cadastrados</span></div>
+   <div class="stat"><b>${brl(aReceber)}</b><span>Entradas no mês</span></div>
+   <div class="stat ouro"><b>${brl(aPagar)}</b><span>Saídas no mês</span></div>
+  </div>
+  <div class="chips">
+   <button class="chip" onclick="document.getElementById('sec-coletas').scrollIntoView({behavior:'smooth'})">Coletas</button>
+   <button class="chip" onclick="document.getElementById('sec-agenda').scrollIntoView({behavior:'smooth'})">Agenda / Rotas</button>
+   <button class="chip" onclick="document.getElementById('sec-estoque').scrollIntoView({behavior:'smooth'})">Estoque</button>
+   <button class="chip" onclick="document.getElementById('sec-relatorios').scrollIntoView({behavior:'smooth'})">Relatórios</button>
+   <button class="chip" onclick="ir('clientes')">Clientes</button>
+   <button class="chip" onclick="ir('financeiro')">Financeiro</button>
+  </div>
+ </section>
+ ${formColeta()}
+ <section class="card" id="sec-coletas">
+  <h2>${ico("caminhao")} Coletas</h2>
+  <div class="chips">
+   ${["todas","agendada","coletada","cancelada"].map(f=>'<button class="chip" onclick="filtroStatus=\''+f+'\';render()">'+(f==="todas"?"Todas":f[0].toUpperCase()+f.slice(1)+"s")+"</button>").join("")}
+  </div>
+  ${lista.length?lista.map(c=>itemColeta(c,true)).join(""):'<p class="vazio">Nenhuma coleta aqui ainda.<br>Registre a primeira no formulário acima.</p>'}
+ </section>
+ <section class="card" id="sec-agenda">
+  <h2>${ico("rota")} Agenda e rotas</h2>
+  <p class="sub">Próximas coletas agendadas, em ordem de dia e horário — sua rota do dia.</p>
+  ${agendadas.length?agendadas.map((c,i)=>'<div class="meta" style="margin:6px 0"><b>'+(i+1)+'.</b> '+fmtData(c.data)+(c.hora?" às "+esc(c.hora):"")+" — <b>"+esc(c.nome)+"</b> · "+esc(c.endereco||"")+(c.bairro?" ("+esc(c.bairro)+")":"")+" · "+num(c.litros)+" L</div>").join(""):'<p class="vazio">Nenhuma coleta agendada.</p>'}
+  ${agendadas.length?agendadas.map(c=>itemColeta(c,true)).join(""):""}
+ </section>
+ <section class="card" id="sec-estoque">
+  <h2>${ico("barril")} Estoque de óleo</h2>
+  <div class="stat ${est<min?"ouro":""}"><b>${est.toLocaleString("pt-BR")} litros</b><span>em estoque agora${est<min?" — abaixo do mínimo de "+min+" L":""}</span></div>
+  <div class="barra"><i style="width:${pct}%"></i></div>
+  ${est<min?'<div class="aviso">Estoque abaixo do mínimo definido ('+min+' L). Ajuste o mínimo em Ajustes.</div>':""}
+  <h3>${ico("mais")} Registrar saída / venda de óleo</h3>
+  <div class="duas"><div><label>Litros que saíram</label><input id="e-litros" inputmode="decimal" placeholder="Ex.: 100"></div>
+  <div><label>Valor recebido (R$)</label><input id="e-valor" inputmode="decimal" placeholder="0,00"></div></div>
+  <label>Motivo / para quem vendeu</label><input id="e-motivo" placeholder="Ex.: venda para reciclador">
+  <div class="acoes"><button class="btn" onclick="saidaEstoque()">${ico("check")} Registrar saída</button></div>
+  <h3>${ico("relatorio")} Últimas movimentações</h3>
+  ${S.estoqueMov.length?[...S.estoqueMov].sort((a,b)=>b.data.localeCompare(a.data)).slice(0,15).map(m=>'<div class="meta">'+fmtData(m.data)+" · "+(m.tipo==="entrada"?'<span class="valor">+'+num(m.litros)+" L</span>":'<span class="valor">−'+num(m.litros)+" L</span>")+" · "+esc(m.motivo)+(m.exemplo?' <span class="pill ex">exemplo</span>':"")+"</div>").join(""):'<p class="vazio">Sem movimentações ainda.</p>'}
+ </section>
+ ${relatorios()}
+ `;
+}
+function saidaEstoque(){
+ const litros=num($("#e-litros").value);if(litros<=0){toast("Informe quantos litros saíram.");return}
+ const valor=num($("#e-valor").value),motivo=$("#e-motivo").value.trim()||"Saída de óleo";
+ S.estoqueMov.push({id:uid(),tipo:"saida",litros,motivo,data:hoje()});
+ if(valor>0)S.financeiro.push({id:uid(),tipo:"entrada",categoria:"Venda de óleo",desc:motivo+" ("+litros+" L)",valor,data:hoje()});
+ salvar();render();toast("Saída registrada. Estoque: "+estoqueAtual().toLocaleString("pt-BR")+" L.");
+}
+function relatorios(){
+ const porMes={};coletadas().forEach(c=>{const m=(c.data||"").slice(0,7);if(m)porMes[m]=(porMes[m]||0)+num(c.litros)});
+ const meses=Object.keys(porMes).sort().reverse().slice(0,6);
+ const porCliente={};coletadas().forEach(c=>{porCliente[c.nome]=(porCliente[c.nome]||0)+num(c.litros)});
+ const top=Object.entries(porCliente).sort((a,b)=>b[1]-a[1]).slice(0,5);
+ const totalLitros=coletadas().reduce((a,c)=>a+num(c.litros),0);
+ const ticket=coletadas().length?totalLitros/coletadas().length:0;
+ const mes=hoje().slice(0,7);
+ return `<section class="card" id="sec-relatorios">
+  <h2>${ico("grafico")} Relatórios</h2>
+  <div class="grid">
+   <div class="stat"><b>${totalLitros.toLocaleString("pt-BR")} L</b><span>Total já coletado</span></div>
+   <div class="stat"><b>${ticket.toLocaleString("pt-BR",{maximumFractionDigits:1})} L</b><span>Média por coleta</span></div>
+   <div class="stat ouro"><b>${brl(saldoMes(mes))}</b><span>Saldo financeiro do mês</span></div>
+  </div>
+  <h3>${ico("cal")} Litros por mês</h3>
+  ${meses.length?meses.map(m=>'<div class="meta">'+m.split("-")[1]+"/"+m.split("-")[0]+' — <span class="valor">'+porMes[m].toLocaleString("pt-BR")+" litros</span></div>").join(""):'<p class="vazio">Ainda sem coletas concluídas.</p>'}
+  <h3>${ico("pessoas")} Clientes que mais entregam óleo</h3>
+  ${top.length?top.map((t,i)=>'<div class="meta">'+(i+1)+". <b>"+esc(t[0])+'</b> — <span class="valor">'+t[1].toLocaleString("pt-BR")+" litros</span></div>").join(""):'<p class="vazio">Ainda sem coletas concluídas.</p>'}
+  <div class="acoes"><button class="btn sec" onclick="compartilharResumo()">${ico("whats")} Enviar resumo no WhatsApp</button></div>
+ </section>`;
+}
+function compartilharResumo(){
+ const mes=hoje().slice(0,7);
+ const texto=["Resumo ECO ÓLEO — "+mes.split("-")[1]+"/"+mes.split("-")[0],
+ "Litros coletados no mês: "+litrosPeriodo(mes+"-01").toLocaleString("pt-BR")+" L",
+ "Coletas concluídas no mês: "+coletadas().filter(c=>c.data&&c.data.slice(0,7)===mes).length,
+ "Estoque atual: "+estoqueAtual().toLocaleString("pt-BR")+" L",
+ "Saldo financeiro do mês: "+brl(saldoMes(mes)),
+ "Clientes cadastrados: "+S.clientes.length].join("\n");
+ if(navigator.share){navigator.share({title:"Resumo ECO ÓLEO",text:texto}).catch(()=>{})}
+ else window.open("https://wa.me/?text="+encodeURIComponent(texto),"_blank");
+}
+
+function telaClientes(){
+ const c=editandoCliente?S.clientes.find(x=>x.id===editandoCliente):null;
+ const lista=S.clientes.filter(cl=>!buscaCliente||(cl.nome+" "+(cl.bairro||"")+" "+(cl.endereco||"")).toLowerCase().includes(buscaCliente.toLowerCase()));
+ return `
+ <section class="card">
+  <h2>${ico("pessoas")} Clientes</h2>
+  <p class="sub">Quem entrega óleo pra ECO ÓLEO, com endereço e histórico de litros.</p>
+  <label>Buscar cliente</label><input id="busca" value="${esc(buscaCliente)}" placeholder="Nome, bairro ou rua…" oninput="buscaCliente=this.value;render();const b=document.getElementById('busca');b.focus();b.setSelectionRange(b.value.length,b.value.length)">
+  ${lista.length?lista.map(cl=>{
+   const hist=S.coletas.filter(k=>k.clienteId===cl.id||k.nome===cl.nome);
+   const litros=hist.filter(k=>k.status==="coletada").reduce((a,k)=>a+num(k.litros),0);
+   return `<div class="item"><div class="topo"><b class="titulo">${esc(cl.nome)}</b><span><span class="pill">${esc(cl.tipo||"")}</span>${cl.exemplo?' <span class="pill ex">exemplo</span>':""}</span></div>
+   <div class="meta">${esc(cl.endereco||"")}${cl.bairro?" — "+esc(cl.bairro):""}${cl.whats?"\nWhatsApp: "+esc(cl.whats):""}
+   Coletas: ${hist.length} · Já entregou: <span class="valor">${litros.toLocaleString("pt-BR")} litros</span>${cl.obs?"\n"+esc(cl.obs):""}</div>
+   <div class="acoes">
+    ${cl.whats?`<a class="btn sec mini" target="_blank" rel="noopener" href="${whatsLink(cl.whats,"Olá, "+cl.nome+"! Aqui é o Luiz Fernando, da ECO ÓLEO. ")}">${ico("whats")} WhatsApp</a>`:""}
+    <button class="btn sec mini" onclick="editandoCliente='${cl.id}';render();document.getElementById('form-cliente').scrollIntoView({behavior:'smooth'})">Editar</button>
+    <button class="btn perigo mini" onclick="excluirCliente('${cl.id}')">${ico("lixo")} Excluir</button>
+   </div></div>`}).join(""):'<p class="vazio">Nenhum cliente encontrado.<br>Cadastre o primeiro no formulário abaixo.</p>'}
+ </section>
+ <section class="card" id="form-cliente">
+  <h3>${ico("mais")} ${c?"Editar cliente":"Novo cliente"}</h3>
+  <label>Nome *</label><input id="c-nome" value="${esc(c?c.nome:"")}" placeholder="Nome ou comércio">
+  <div class="duas"><div><label>WhatsApp</label><input id="c-whats" inputmode="tel" value="${esc(c?c.whats:"")}" placeholder="(14) 9...."></div>
+  <div><label>Tipo</label><select id="c-tipo"><option${c&&c.tipo==="Residencial"?" selected":""}>Residencial</option><option${c&&c.tipo==="Comercial"?" selected":""}>Comercial</option></select></div></div>
+  <label>Endereço</label><input id="c-endereco" value="${esc(c?c.endereco:"")}" placeholder="Rua, número">
+  <label>Bairro</label><input id="c-bairro" value="${esc(c?c.bairro:"")}">
+  <label>Observações</label><textarea id="c-obs">${esc(c?c.obs:"")}</textarea>
+  <div class="acoes"><button class="btn" onclick="salvarCliente()">${ico("check")} ${c?"Salvar cliente":"Cadastrar cliente"}</button>
+  ${c?'<button class="btn sec" onclick="editandoCliente=null;render()">Cancelar edição</button>':""}</div>
+ </section>`;
+}
+function salvarCliente(){
+ const nome=$("#c-nome").value.trim();if(!nome){toast("Informe o nome do cliente.");return}
+ const dados={nome,whats:$("#c-whats").value.trim(),tipo:$("#c-tipo").value,endereco:$("#c-endereco").value.trim(),bairro:$("#c-bairro").value.trim(),obs:$("#c-obs").value.trim()};
+ if(editandoCliente){Object.assign(S.clientes.find(x=>x.id===editandoCliente),dados);editandoCliente=null;toast("Cliente salvo.")}
+ else{S.clientes.push(Object.assign({id:uid()},dados));toast("Cliente cadastrado.")}
+ salvar();render();
+}
+function excluirCliente(id){
+ const cl=S.clientes.find(x=>x.id===id);if(!cl||!confirm("Excluir o cliente "+cl.nome+"? As coletas dele continuam no histórico."))return;
+ S.clientes=S.clientes.filter(x=>x.id!==id);salvar();render();toast("Cliente excluído.");
+}
+function telaFinanceiro(){
+ const f=editandoFin?S.financeiro.find(x=>x.id===editandoFin):null;
+ const lista=S.financeiro.filter(x=>x.data&&x.data.slice(0,7)===mesFin).sort((a,b)=>b.data.localeCompare(a.data));
+ const entradas=lista.filter(x=>x.tipo==="entrada").reduce((a,x)=>a+num(x.valor),0);
+ const saidas=lista.filter(x=>x.tipo==="saida").reduce((a,x)=>a+num(x.valor),0);
+ return `
+ <section class="card">
+  <h2>${ico("carteira")} Financeiro</h2>
+  <label>Mês</label><input type="month" value="${mesFin}" onchange="mesFin=this.value;render()">
+  <div class="grid" style="margin-top:12px">
+   <div class="stat"><b>${brl(entradas)}</b><span>Entradas no mês</span></div>
+   <div class="stat ouro"><b>${brl(saidas)}</b><span>Saídas no mês</span></div>
+   <div class="stat"><b>${brl(entradas-saidas)}</b><span>Saldo do mês</span></div>
+  </div>
+  ${lista.length?lista.map(x=>`<div class="item"><div class="topo"><b class="titulo">${esc(x.desc)}</b><span class="pill ${x.tipo==="entrada"?"ok":"alerta"}">${x.tipo==="entrada"?"+":"−"} ${brl(x.valor)}</span></div>
+   <div class="meta">${fmtData(x.data)} · ${esc(x.categoria||"")}${x.exemplo?' <span class="pill ex">exemplo</span>':""}</div>
+   <div class="acoes"><button class="btn sec mini" onclick="editandoFin='${x.id}';render();document.getElementById('form-fin').scrollIntoView({behavior:'smooth'})">Editar</button>
+   <button class="btn perigo mini" onclick="excluirFin('${x.id}')">${ico("lixo")} Excluir</button></div></div>`).join(""):'<p class="vazio">Nenhum lançamento neste mês.</p>'}
+ </section>
+ <section class="card" id="form-fin">
+  <h3>${ico("mais")} ${f?"Editar lançamento":"Novo lançamento"}</h3>
+  <div class="duas"><div><label>Tipo</label><select id="fin-tipo"><option value="entrada"${f&&f.tipo==="entrada"?" selected":""}>Entrada (recebi)</option><option value="saida"${f&&f.tipo==="saida"?" selected":""}>Saída (paguei)</option></select></div>
+  <div><label>Categoria</label><select id="fin-cat">${["Venda de óleo","Compra de óleo","Combustível","Detergente/sabão para troca","Manutenção do veículo","Outros"].map(cat=>'<option'+(f&&f.categoria===cat?" selected":"")+">"+cat+"</option>").join("")}</select></div></div>
+  <label>Descrição *</label><input id="fin-desc" value="${esc(f?f.desc:"")}" placeholder="Ex.: venda de 100 L">
+  <div class="duas"><div><label>Valor (R$) *</label><input id="fin-valor" inputmode="decimal" value="${f?f.valor:""}" placeholder="0,00"></div>
+  <div><label>Data</label><input id="fin-data" type="date" value="${f?f.data:hoje()}"></div></div>
+  <div class="acoes"><button class="btn" onclick="salvarFin()">${ico("check")} ${f?"Salvar lançamento":"Lançar"}</button>
+  ${f?'<button class="btn sec" onclick="editandoFin=null;render()">Cancelar edição</button>':""}</div>
+ </section>`;
+}
+function salvarFin(){
+ const desc=$("#fin-desc").value.trim(),valor=num($("#fin-valor").value);
+ if(!desc||valor<=0){toast("Informe descrição e valor.");return}
+ const dados={tipo:$("#fin-tipo").value,categoria:$("#fin-cat").value,desc,valor,data:$("#fin-data").value||hoje()};
+ if(editandoFin){Object.assign(S.financeiro.find(x=>x.id===editandoFin),dados);editandoFin=null;toast("Lançamento salvo.")}
+ else{S.financeiro.push(Object.assign({id:uid()},dados));toast("Lançamento registrado.")}
+ salvar();render();
+}
+function excluirFin(id){
+ const f=S.financeiro.find(x=>x.id===id);if(!f||!confirm("Excluir o lançamento “"+f.desc+"”?"))return;
+ S.financeiro=S.financeiro.filter(x=>x.id!==id);salvar();render();toast("Lançamento excluído.");
+}
+function telaAjustes(){
+ const c=S.config;
+ const temExemplo=S.clientes.some(x=>x.exemplo)||S.coletas.some(x=>x.exemplo);
+ return `
+ <section class="card">
+  <h2>${ico("ajustes")} Ajustes da empresa</h2>
+  <p class="sub">Dados reais da ECO ÓLEO. Preço por litro e Pix ficam vazios até o Luiz Fernando preencher — nada inventado.</p>
+  <label>Nome da empresa</label><input id="a-nome" value="${esc(c.nome)}">
+  <label>Responsável</label><input id="a-resp" value="${esc(c.responsavel)}">
+  <label>WhatsApp oficial</label><input id="a-whats" value="${esc(c.whats)}">
+  <label>Endereço</label><input id="a-endereco" value="${esc(c.endereco)}">
+  <div class="duas"><div><label>Bairro</label><input id="a-bairro" value="${esc(c.bairro)}"></div>
+  <div><label>Cidade/UF</label><input id="a-cidade" value="${esc(c.cidade)}"></div></div>
+  <label>CEP</label><input id="a-cep" value="${esc(c.cep)}">
+  <label>Horário de atendimento</label><input id="a-horario" value="${esc(c.horario)}">
+  <div class="duas"><div><label>Preço por litro (R$) — preencher</label><input id="a-preco" inputmode="decimal" value="${esc(c.precoLitro)}" placeholder="Ex.: 1,50"></div>
+  <div><label>Chave Pix — preencher</label><input id="a-pix" value="${esc(c.pix)}" placeholder="Sua chave Pix"></div></div>
+  <label>Estoque mínimo para alerta (litros)</label><input id="a-estmin" inputmode="decimal" value="${esc(c.estoqueMin)}">
+  <div class="acoes"><button class="btn" onclick="salvarAjustes()">${ico("check")} Salvar ajustes</button></div>
+ </section>
+ <section class="card">
+  <h2>${ico("baixar")} Instalar e backup</h2>
+  ${btnInstalar()}
+  <h3>${ico("relatorio")} Backup dos dados</h3>
+  <p class="sub">Os dados ficam salvos neste celular. Faça backup de vez em quando e guarde o arquivo.</p>
+  <div class="acoes">
+   <button class="btn sec" onclick="exportarBackup()">${ico("baixar")} Exportar backup</button>
+   <label class="btn sec" style="margin:0;cursor:pointer">${ico("mais")} Importar backup<input type="file" accept=".json,application/json" class="oculto" onchange="importarBackup(this)"></label>
+  </div>
+  ${temExemplo?'<h3>'+ico("lixo")+' Registros de exemplo</h3><p class="sub">Esta amostra vem com clientes e coletas marcados como “exemplo”. Apague tudo de uma vez quando começar a usar de verdade.</p><button class="btn perigo bloco" onclick="apagarExemplos()">'+ico("lixo")+' Apagar todos os exemplos</button>':""}
+ </section>`;
+}
+function salvarAjustes(){
+ Object.assign(S.config,{nome:$("#a-nome").value.trim()||"ECO ÓLEO",responsavel:$("#a-resp").value.trim(),whats:$("#a-whats").value.trim(),endereco:$("#a-endereco").value.trim(),bairro:$("#a-bairro").value.trim(),cidade:$("#a-cidade").value.trim(),cep:$("#a-cep").value.trim(),horario:$("#a-horario").value.trim(),precoLitro:$("#a-preco").value.trim(),pix:$("#a-pix").value.trim(),estoqueMin:num($("#a-estmin").value)});
+ salvar();render();toast("Ajustes salvos.");
+}
+function apagarExemplos(){
+ if(!confirm("Apagar todos os registros de exemplo?"))return;
+ const idsColetasEx=S.coletas.filter(x=>x.exemplo).map(x=>x.id);
+ S.clientes=S.clientes.filter(x=>!x.exemplo);
+ S.coletas=S.coletas.filter(x=>!x.exemplo);
+ S.financeiro=S.financeiro.filter(x=>!x.exemplo&&!idsColetasEx.includes(x.coletaId));
+ S.estoqueMov=S.estoqueMov.filter(x=>!x.exemplo&&!idsColetasEx.includes(x.coletaId));
+ salvar();render();toast("Exemplos apagados. App limpo pra usar de verdade.");
+}
+function exportarBackup(){
+ const blob=new Blob([JSON.stringify(S,null,2)],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="eco-oleo-backup-"+hoje()+".json";a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast("Backup exportado.");
+}
+function importarBackup(input){
+ const arq=input.files&&input.files[0];if(!arq)return;
+ const leitor=new FileReader();
+ leitor.onload=()=>{try{const dados=JSON.parse(leitor.result);if(!dados.config||!Array.isArray(dados.coletas))throw new Error("formato");S=dados;salvar();render();toast("Backup importado com sucesso!")}catch(e){toast("Arquivo inválido. Escolha um backup da ECO ÓLEO.")}};
+ leitor.readAsText(arq);
+}
+function render(){
+ renderTabs();
+ const telas={inicio:telaInicio,coleta:telaColeta,gestao:telaGestao,clientes:telaClientes,financeiro:telaFinanceiro,ajustes:telaAjustes};
+ try{$("#app").innerHTML=(telas[tela]||telaInicio)()}
+ catch(e){$("#app").innerHTML='<section class="card"><h2>Algo deu errado</h2><p class="sub">Toque para tentar de novo.</p><button class="btn bloco" onclick="render()">Tentar de novo</button></section>'}
+}
+render();
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+</script>
+</body>
+</html>

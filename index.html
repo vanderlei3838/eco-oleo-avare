@@ -170,11 +170,11 @@ function inicioSemana(){const d=new Date();const dia=(d.getDay()+6)%7;d.setDate(
 function saldoMes(mes){return S.financeiro.filter(f=>f.data&&f.data.slice(0,7)===mes).reduce((a,f)=>a+(f.tipo==="entrada"?num(f.valor):-num(f.valor)),0)}
 function btnInstalar(){
  if(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)return '<p class="sub">'+ico("check")+' Aplicativo já instalado neste celular.</p>';
- return '<button class="btn ouro bloco" onclick="instalar()">'+ico("baixar")+' Instalar aplicativo</button><p class="sub" style="margin-top:8px">É só apertar e baixar, sem Play Store. Depois ele abre direto da tela do celular, mesmo sem internet.</p>';
+ return '<button class="btn ouro bloco" onclick="instalar()">'+ico("baixar")+' Instalar amostra</button><p class="sub" style="margin-top:8px">Amostra para aprovação: instala pra testar, mas os dados não ficam salvos. A versão completa, liberada, é só depois do fechamento.</p>';
 }
 async function instalar(){
  if(deferredInstall){deferredInstall.prompt();const r=await deferredInstall.userChoice;if(r.outcome==="accepted")toast("Aplicativo instalado!");deferredInstall=null;render();return}
- toast("Toque nos três pontinhos do navegador e escolha “Instalar aplicativo” ou “Adicionar à tela inicial”.");
+ toast("Toque nos três pontinhos do navegador e escolha “Instalar amostra” ou “Adicionar à tela inicial”.");
 }
 function telaInicio(){
  const c=S.config;
